@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SolarCad · Estação de Engenharia Fotovoltaica, Propostas Comerciais e Homologação GD</title>
+  <meta name="description" content="Plataforma CAD unifilar/trifilar, proposta comercial executiva, cálculo estrutural NBR 6123 em 3D explodido e automação de homologação (Light, Enel, Energisa, CERCI)." />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --surface: #11141c;
+      --raised: #1a1e28;
+      --line: rgba(238, 240, 245, 0.08);
+      --fg: #eef0f5;
+      --sec: #a3a9b8;
+      --mute: #7a8296;
+      --accent: #06b6d4;
+      --ok: #4cc38a;
+      --warn: #f59e0b;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 22px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono, .num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    header.nav {
+      height: 64px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 13, 20, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--sec);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 140ms var(--ease);
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--raised);
+      color: var(--fg);
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .btn:hover { border-color: rgba(6, 182, 212, 0.45); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      height: 44px;
+      padding: 0 20px;
+      background: var(--fg);
+      color: #0b0d14;
+      border-color: transparent;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .btn-primary:hover {
+      background: #ffffff;
+      border-color: transparent;
+    }
+    .btn-secondary {
+      height: 44px;
+      padding: 0 20px;
+      background: var(--raised);
+      color: var(--fg);
+      border-color: var(--line);
+    }
+    .hero {
+      padding: 80px 0 64px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 0; }
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 48px;
+      line-height: 1.06;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      color: var(--fg);
+    }
+    .subhead {
+      font-size: 18px;
+      line-height: 28px;
+      color: var(--sec);
+      max-width: 36rem;
+      margin: 0 0 32px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 960px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--sec);
+    }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+      margin: 12px 0 8px;
+    }
+    .stat-delta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ok);
+      font-variant-numeric: tabular-nums;
+    }
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+    .section-head p {
+      font-size: 15px;
+      color: var(--sec);
+      margin: 0;
+      max-width: 65ch;
+    }
+    .sim-frame-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 8px;
+    }
+    .sim-frame {
+      width: 100%;
+      height: 680px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bg);
+      display: block;
+    }
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .proposal-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .panel h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0 0 16px;
+      color: var(--fg);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.data-table th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--sec);
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    table.data-table th.num, table.data-table td.num {
+      text-align: right;
+    }
+    table.data-table td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--fg);
+    }
+    table.data-table tr:hover td {
+      background: var(--raised);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      margin-right: 8px;
+    }
+    footer {
+      padding: 40px 0;
+      color: var(--mute);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark"></span>
+        <span>SolarCad</span>
+        <span class="mono" style="font-size:12px;color:var(--mute)">v1.34 · CREA-RJ 2026104562</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#simulador-3d">Simulador Estrutural 3D</a>
+        <a href="#proposta-comercial">Proposta & Rateio Lei 14.300</a>
+        <a href="#concessionarias">Homologação Concessionárias</a>
+        <a href="simulators/solar-structural-teardown.html" class="btn">Abrir Console 3D</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">ABNT NBR 16690 · NBR 5410 · NBR 6123 · LEI 14.300/2022</div>
+        <h1>Projetos fotovoltaicos, simulação estrutural 3D e homologação sem glosas técnicas</h1>
+        <p class="subhead">
+          Estação CAD e engenharia para dimensionamento termoelétrico de strings, verificação estrutural ao vento, matrizes de rateio GD e geração de formulários das distribuidoras em 15 minutos.
+        </p>
+        <div class="cta-row">
+          <a href="#simulador-3d" class="btn btn-primary">Explorar Montagem 3D Explodida</a>
+          <a href="#proposta-comercial" class="btn btn-secondary">Ver Matriz de Proposta Comercial</a>
+        </div>
+      </div>
+      <div class="panel" style="padding:16px">
+        <img src="assets/og-image.png" alt="Interface da estação de engenharia SolarCad" style="width:100%;height:auto;border-radius:8px;display:block" />
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="stat-card">
+        <div class="stat-label">Tempo de Preparação do Dossiê</div>
+        <div class="stat-val">14 min</div>
+        <div class="stat-delta">-76% vs fluxo manual em AutoCAD (60 min)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Suíte de Validação Determinística</div>
+        <div class="stat-val">325 testes</div>
+        <div class="stat-delta">100% de cobertura nas regras NBR 16690</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Transição Tarifária Fio B (2026)</div>
+        <div class="stat-val">60,0%</div>
+        <div class="stat-delta">+15,0 p.p. vs escalonamento ANEEL 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Distribuidoras Homologadas</div>
+        <div class="stat-val">4 matrizes</div>
+        <div class="stat-delta">Light, Enel RJ, Energisa e CERCI</div>
+      </div>
+    </section>
+
+    <section class="section" id="simulador-3d">
+      <div class="section-head">
+        <h2>Simulador 3D em Vista Explodida: Fixação Fotovoltaica e Cargas de Vento (NBR 6123 / NBR 14762)</h2>
+        <p>
+          Inspeção interativa peça por peça da pilha estrutural: módulo bifacial 585 Wp, grampos intermediário e final M8 em inox A2-70, perfil de alumínio anodizado 6063-T5, parafuso estrutural com vedação EPDM, telha trapezoidal e terça metálica em perfil U enrijecido.
+        </p>
+      </div>
+      <div class="sim-frame-wrap">
+        <iframe
+          src="simulators/solar-structural-teardown.html"
+          title="Simulador 3D Estrutural Fotovoltaico NBR 6123"
+          class="sim-frame"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="section" id="proposta-comercial">
+      <div class="section-head">
+        <h2>Demonstrativo Financeiro de Proposta Comercial e Rateio GD (Lei 14.300/2022)</h2>
+        <p>
+          Simulação técnica de viabilidade econômica e compensação de créditos entre unidade geradora e beneficiárias com aplicação determinística do Fio B.
+        </p>
+      </div>
+      <div class="proposal-grid">
+        <div class="panel">
+          <h3>Fluxo Anual de Geração e Retorno (Usina 35,10 kWp · 60x 585 Wp N-Type)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Unidade Consumidora</th>
+                <th>Modalidade GD</th>
+                <th class="num">Quota Rateio</th>
+                <th class="num">Crédito Mensal</th>
+                <th class="num">Economia Anual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="status-dot"></span>UC 01 · Matriz Comercial (Geradora)</td>
+                <td>Autoconsumo Local</td>
+                <td class="num">45,0%</td>
+                <td class="num">2.106 kWh</td>
+                <td class="num">R$ 24.760</td>
+              </tr>
+              <tr>
+                <td><span class="status-dot"></span>UC 02 · Filial Operacional Barra</td>
+                <td>Autoconsumo Remoto</td>
+                <td class="num">30,0%</td>
+                <td class="num">1.404 kWh</td>
+                <td class="num">R$ 15.180</td>
+              </tr>
+              <tr>
+                <td><span class="status-dot"></span>UC 03 · Galpão Logístico Duque de Caxias</td>
+                <td>Autoconsumo Remoto</td>
+                <td class="num">25,0%</td>
+                <td class="num">1.170 kWh</td>
+                <td class="num">R$ 12.650</td>
+              </tr>
+              <tr style="background:var(--raised)">
+                <td><strong>Total Consolidado do Sistema</strong></td>
+                <td class="mono">PR 82,4% · FDI 1,17</td>
+                <td class="num"><strong>100,0%</strong></td>
+                <td class="num"><strong>4.680 kWh</strong></td>
+                <td class="num"><strong>R$ 52.590</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Resumo Executivo de Engenharia</h3>
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <td>Potência de Pico Instalada</td>
+                <td class="num">35,10 kWp</td>
+              </tr>
+              <tr>
+                <td>Inversor Trifásico 380 V</td>
+                <td class="num">30,00 kW</td>
+              </tr>
+              <tr>
+                <td>Tensão Máxima de String (Voc @ 2 °C)</td>
+                <td class="num">842,4 V</td>
+              </tr>
+              <tr>
+                <td>Queda de Tensão CA (NBR 5410)</td>
+                <td class="num">1,18% (limite 3,00%)</td>
+              </tr>
+              <tr>
+                <td>Pressão Dinâmica de Vento (V0 = 35 m/s)</td>
+                <td class="num">0,72 kPa</td>
+              </tr>
+              <tr>
+                <td>Payback Descontado Estimado</td>
+                <td class="num">3,1 anos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="concessionarias">
+      <div class="section-head">
+        <h2>Padrões de Homologação Automatizados por Concessionária</h2>
+        <p>Geração direta de anexos regulatórios, diagramas unifilares em DXF R12 e procurações em folha única.</p>
+      </div>
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Concessionária</th>
+              <th>Área de Concessão</th>
+              <th>Norma Técnica</th>
+              <th>Entregáveis Automatizados</th>
+              <th class="num">Tempo de Emissão</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Light S.A.</td>
+              <td>Rio de Janeiro e Baixada Fluminense</td>
+              <td class="mono">RECON-BT</td>
+              <td>Anexo A de Microgeração, Memorial Descritivo e Unifilar DXF</td>
+              <td class="num">12 s</td>
+            </tr>
+            <tr>
+              <td>Enel Distribuição RJ</td>
+              <td>Niterói, Região dos Lagos e Norte RJ</td>
+              <td class="mono">CNC-GD</td>
+              <td>Formulário de Acesso GD e Planilha Oficial de Rateio (.xlsm)</td>
+              <td class="num">15 s</td>
+            </tr>
+            <tr>
+              <td>Energisa Minas-Rio</td>
+              <td>Interior RJ e Zona da Mata MG</td>
+              <td class="mono">NDU-013</td>
+              <td>Solicitação de Acesso e Memorial de Coordenação de Proteções</td>
+              <td class="num">14 s</td>
+            </tr>
+            <tr>
+              <td>CERCI</td>
+              <td>Região Serrana e Cooperativas Rurais</td>
+              <td class="mono">Padrão CERCI</td>
+              <td>Requerimento Técnico e Estudo de Carga Rural</td>
+              <td class="num">11 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div>Eng. Luca Rodrigues Gomes de Sant'Anna · Engenheiro Mecânico · CREA-RJ 2026104562 · RNP 2024137695</div>
+    <div class="mono">ABNT NBR 16690 · NBR 5410 · NBR 6123 · REN ANEEL 1.000/2021</div>
+  </footer>
+</body>
+</html>
