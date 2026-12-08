@@ -8,16 +8,16 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.186-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
-[![Electron](https://img.shields.io/badge/Electron-44.1-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-7.3-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Electron](https://img.shields.io/badge/Electron-44.9-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Vitest](https://img.shields.io/badge/Vitest-325%20Passed-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-611%20Passed-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
 [![AutoCAD DXF](https://img.shields.io/badge/AutoCAD-DXF%20R12%20Export-red.svg)]()
 [![License](https://img.shields.io/badge/License-Proprietary%20%2F%20Commercial-darkred.svg)]()
 
 <br />
 
-> **Enterprise-grade Computer-Aided Design (CAD) & Sizing Suite for Solar PV Single-Line Diagrams (SLD), regulatory compliance (NBR 5410, NBR 16690 & NBR 6123), interactive 3D exploded-view structural mounting verification, automated Utility Access Forms (ENEL, LIGHT, CERCI, ENERGISA), Marco Legal da GD (Lei 14.300) rateio generation, and AutoCAD DXF / PDF export.**
+> **Enterprise-grade Computer-Aided Design (CAD) & Sizing Suite for Solar PV Single-Line Diagrams (SLD), microinverter topology segregation, regulatory compliance (NBR 5410, NBR 16690 & NBR 6123), interactive 3D exploded-view structural mounting verification, automated Utility Access Forms (ENEL, LIGHT, CERCI, ENERGISA, CERAL NTC D 09), Marco Legal da GD (Lei 14.300) rateio generation, and AutoCAD DXF / PDF export.**
 
 <br />
 
@@ -37,12 +37,13 @@ In Brazilian solar photovoltaic contracting and distributed generation (GD) grid
 * **Interactive 3D Exploded-View Structural Simulator (`simulators/solar-structural-teardown.html`):** Standalone Three.js 3D simulator modeling the full PV structural stack (585 Wp bifacial module, M8 mid/end clamps, 6063-T5 anodized aluminum rail, L-Foot fastener with EPDM seal, trapezoidal roof sheet, and cold-formed steel U-purlin) coupled to real-time **ABNT NBR 6123** wind pressure and **NBR 14762** bending/deflection calculations.
 * **Interactive Multi-Mode Vector CAD:** Real-time parametric 2D canvas supporting Single-Line, 3-Phase Multi-Wire, and RS-485 Modbus RTU communication schematics.
 * **Deterministic Regulatory Compliance:** Built-in calculation core enforcing **ABNT NBR 5410** (low-voltage electrical installations), **ABNT NBR 16690** (photovoltaic design & protection), **ABNT NBR 5419** (grounding), **ABNT NBR 6123** (wind forces), and **Marco Legal da GD (Lei Federal 14.300/2022)**.
-* **Official Utility Automation:** One-click automated generation of official regulatory forms and credit allocation spreadsheets for major Brazilian energy distributors (**Light S.A.**, **Enel Distribuição RJ**, **Energisa**, and **CERCI**).
+* **Official Utility Automation:** One-click automated generation of official regulatory forms and credit allocation spreadsheets for five major Brazilian energy distributors (**Light S.A.**, **Enel Distribuição RJ**, **Energisa**, **CERCI**, and **CERAL NTC D 09**), backed by an integrated 1-click **Homologation Runner**.
+* **Multi-Profile & AI Equipment Catalog:** Decoupled Integrator Company vs. Technical Representative (RT) profiles with BrasilAPI CNPJ autocomplete, String vs. Microinverter topology segregation, CRESESB/IBGE solar irradiation database, and 111+ INMETRO equipment documents validated via AI with SEC-06/RLS security hardening.
 * **AutoCAD & High-Resolution Dossiers:** Direct export to industry-standard **AutoCAD DXF R12** with named layer blocks and multi-page executive PDF dossiers with CREA-RJ endorsement.
 
 ---
 
-## 🎬 Product Tour & Demonstration Video (50s)
+## 🎬 Product Tour & Launch Video (20s)
 
 <div align="center">
 
@@ -50,7 +51,7 @@ https://github.com/lucasantannaeng/SolarCad/raw/main/assets/solarcad-demonstrati
 
 <br />
 
-*Demonstração executiva do fluxo de trabalho no SolarCad Suite v1.3.9: do dimensionamento fotovoltaico determinístico NBR 16690 e CAD vetorial à geração automática de formulários oficiais das distribuidoras (Light, Enel, Energisa, CERCI) e exportação AutoCAD DXF.*
+*Demonstração executiva do SolarCad Suite v1.4.7: redução de 60 para 14 minutos por dossiê, CAD vetorial com microinversores e exportação DXF R12, simulador 3D NBR 6123, 5 concessionárias automatizadas (incluindo CERAL NTC D 09) e catálogo INMETRO validado por IA.*
 
 </div>
 
@@ -167,12 +168,12 @@ $$V_{mp,min} = V_{mp,STC} \cdot \left[1 + \frac{\gamma_{Pmp}}{100} \cdot (T_{max
 | Domain | Technologies |
 | :--- | :--- |
 | **Frontend Framework** | React 18.3, TypeScript 5.8, Tailwind CSS 3.4, Lucide Icons |
-| **Desktop Runtime** | Electron 44 (Context Isolated, Sandboxed IPC Architecture) |
+| **Desktop & Mobile Runtime** | Electron 44.9 (Context Isolated IPC + NSIS Updater), Capacitor Android |
 | **CAD & Vector Graphics** | HTML5 Canvas 2D, Custom DXF R12 Serializer (Named Layer Blocks) |
-| **Document Processing** | jsPDF, jspdf-autotable, SheetJS / ExcelJS (Macro-enabled .xlsm) |
-| **Cloud & Database** | Supabase (PostgreSQL 15+, Row-Level Security, Edge Functions) |
-| **AI OCR & Validation** | Google Gemini (Multimodal Energy Bill OCR & Datasheet Analysis) |
-| **Testing & Quality** | Vitest (325 Automated Unit & Regression Tests), TypeScript (`tsc --noEmit`) |
+| **Document Processing** | jsPDF, jspdf-autotable, pdf-lib, SheetJS / ExcelJS (Macro-enabled .xlsm) |
+| **Cloud & Database** | Supabase (PostgreSQL 15+, Hardened RLS, Edge Functions, SaaS License Gate) |
+| **AI OCR & Validation** | Google Gemini (Multimodal Energy Bill OCR & INMETRO Datasheet Analysis) |
+| **Testing & Quality** | Vitest (611 Automated Tests), Edge & Security Suites, TypeScript (`tsc --noEmit`) |
 
 ---
 
@@ -184,6 +185,7 @@ $$V_{mp,min} = V_{mp,STC} \cdot \left[1 + \frac{\gamma_{Pmp}}{100} \cdot (T_{max
 | **Enel Distribuição RJ** | Niterói, Região dos Lagos, Norte | CNC-GD | Formulário de Acesso GD, Planilha de Rateio Oficial (.xlsm) |
 | **Energisa Minas-Rio** | Interior RJ / Zona da Mata MG | NDU-013 | Formulário de Solicitação de Acesso e Memorial de Proteções |
 | **CERCI** | Região Serrana & Cooperativas | Padrão Cooperativo | Requerimento Técnico e Estudo de Carga Rural |
+| **CERAL Araruama** | Região dos Lagos (Araruama) | NTC D 09 | Anexos 1, 2, 4 e 7-8-9 (Dados Técnicos e Matriz de Rateio) |
 
 ---
 

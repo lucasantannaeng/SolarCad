@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SolarCad · Estação de Engenharia Fotovoltaica, Propostas Comerciais e Homologação GD</title>
+  <link rel="icon" type="image/png" href="assets/logo-solarcad.png" />
   <meta name="description" content="Plataforma CAD unifilar/trifilar, proposta comercial executiva, cálculo estrutural NBR 6123 em 3D explodido e automação de homologação (Light, Enel, Energisa, CERCI)." />
   <style>
     :root {
@@ -291,12 +292,13 @@
       <a href="#" class="brand">
         <span class="brand-mark"></span>
         <span>SolarCad</span>
-        <span class="mono" style="font-size:12px;color:var(--mute)">v1.34 · CREA-RJ 2026104562</span>
+        <span class="mono" style="font-size:12px;color:var(--mute)">v1.4.7 · CREA-RJ 2026104562</span>
       </a>
       <nav class="nav-links">
-        <a href="#simulador-3d">Simulador Estrutural 3D</a>
+        <a href="#demonstracao-video">Tour 20s</a>
+        <a href="#simulador-3d">Simulador 3D</a>
         <a href="#proposta-comercial">Proposta & Rateio Lei 14.300</a>
-        <a href="#concessionarias">Homologação Concessionárias</a>
+        <a href="#concessionarias">Homologação (5 Concessionárias)</a>
         <a href="simulators/solar-structural-teardown.html" class="btn">Abrir Console 3D</a>
       </nav>
     </div>
@@ -308,11 +310,11 @@
         <div class="eyebrow">ABNT NBR 16690 · NBR 5410 · NBR 6123 · LEI 14.300/2022</div>
         <h1>Projetos fotovoltaicos, simulação estrutural 3D e homologação sem glosas técnicas</h1>
         <p class="subhead">
-          Estação CAD e engenharia para dimensionamento termoelétrico de strings, verificação estrutural ao vento, matrizes de rateio GD e geração de formulários das distribuidoras em 15 minutos.
+          Estação CAD multiplataforma (Windows Desktop e Android) para dimensionamento termoelétrico de strings e microinversores, verificação ao vento, matrizes de rateio GD e geração de anexos oficiais das distribuidoras em 14 minutos.
         </p>
         <div class="cta-row">
-          <a href="#simulador-3d" class="btn btn-primary">Explorar Montagem 3D Explodida</a>
-          <a href="#proposta-comercial" class="btn btn-secondary">Ver Matriz de Proposta Comercial</a>
+          <a href="#demonstracao-video" class="btn btn-primary">Assistir Tour SolarCAD v1.4.7 (20s)</a>
+          <a href="#simulador-3d" class="btn btn-secondary">Explorar Montagem 3D Explodida</a>
         </div>
       </div>
       <div class="panel" style="padding:16px">
@@ -328,8 +330,8 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Suíte de Validação Determinística</div>
-        <div class="stat-val">325 testes</div>
-        <div class="stat-delta">100% de cobertura nas regras NBR 16690</div>
+        <div class="stat-val">611 testes</div>
+        <div class="stat-delta">Cobertura NBR 16690, PDFs e segurança SEC-06/RLS</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Transição Tarifária Fio B (2026)</div>
@@ -338,8 +340,29 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Distribuidoras Homologadas</div>
-        <div class="stat-val">4 matrizes</div>
-        <div class="stat-delta">Light, Enel RJ, Energisa e CERCI</div>
+        <div class="stat-val">5 matrizes</div>
+        <div class="stat-delta">Light, Enel RJ, Energisa, CERCI e CERAL NTC D 09</div>
+      </div>
+    </section>
+
+    <section class="section" id="demonstracao-video">
+      <div class="section-head">
+        <h2>Tour Executivo SolarCAD Suite v1.4.7 (20 s)</h2>
+        <p>
+          Visão rápida do fluxo completo: redução de 60 para 14 minutos, CAD vetorial com microinversores e DXF R12, Homologation Runner em 1 clique, catálogo com 111+ documentos INMETRO validados por IA, desacoplamento Empresa vs. RT com autocomplete CNPJ e execução no Windows e Android.
+        </p>
+      </div>
+      <div class="sim-frame-wrap">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="assets/solarcad-demonstration-poster.jpg"
+          style="width:100%;height:auto;border-radius:10px;display:block;background:#0b0d14;"
+        >
+          <source src="assets/solarcad-demonstration.mp4" type="video/mp4" />
+          Seu navegador não suporta reprodução de vídeo HTML5.
+        </video>
       </div>
     </section>
 
@@ -492,8 +515,44 @@
               <td>Requerimento Técnico e Estudo de Carga Rural</td>
               <td class="num">11 s</td>
             </tr>
+            <tr>
+              <td>CERAL Araruama</td>
+              <td>Região dos Lagos (Araruama e Entorno)</td>
+              <td class="mono">NTC D 09</td>
+              <td>Anexos Oficiais 1, 2, 4 e 7-8-9 (Dados Técnicos e Rateio)</td>
+              <td class="num">13 s</td>
+            </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="section" id="arquitetura-v14">
+      <div class="section-head">
+        <h2>Evolução Técnica da Plataforma (v1.4.0 a v1.4.7)</h2>
+        <p>Recursos incorporados ao fluxo de engenharia, automação documental e segurança de plataforma.</p>
+      </div>
+      <div class="kpi-strip" style="padding:0;border-bottom:0">
+        <div class="stat-card">
+          <div class="stat-label">Topologia &amp; MPPT a Frio</div>
+          <div class="stat-val" style="font-size:20px">String + Micro</div>
+          <div class="stat-delta">Segregação ≤ 80 Vdc e fator térmico 1,07x no teto MPPT</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Homologation Runner</div>
+          <div class="stat-val" style="font-size:20px">1-Clique</div>
+          <div class="stat-delta">Execução integrada no Desktop com auto-detecção de assinaturas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Perfis &amp; Catálogo INMETRO</div>
+          <div class="stat-val" style="font-size:20px">111+ Docs IA</div>
+          <div class="stat-delta">Empresa Integradora vs. RT desacoplados e autocomplete CNPJ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Multiplataforma &amp; Segurança</div>
+          <div class="stat-val" style="font-size:20px">Win · APK</div>
+          <div class="stat-delta">Irradiação CRESESB/IBGE, hardening SEC-06 e RLS SaaS</div>
+        </div>
       </div>
     </section>
   </main>
