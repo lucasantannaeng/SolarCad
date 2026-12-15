@@ -1,0 +1,35 @@
+# Local AI / Knowledge Graph / Agent artifacts
+graphify-out/
+.agent/
+.agents/
+.handoff*
+*.tmp_baton*
+task_plan.md
+findings.md
+progress.md
+
+# Local video / marketing generation workspace
+brag-output/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+*.key
+
+# Logs & temp
+*.log
+*.tmp
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
