@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SolarCad · Estação de Engenharia Fotovoltaica, Propostas Comerciais e Homologação GD</title>
   <link rel="icon" type="image/png" href="assets/logo-solarcad.png" />
-  <meta name="description" content="Plataforma CAD unifilar/trifilar, proposta comercial executiva, cálculo estrutural NBR 6123 em 3D explodido e automação de homologação (Light, Enel, Energisa, CERCI)." />
+  <meta name="description" content="Motor NBR determinístico, CAD unifilar/trifilar DXF R12, BESS híbrido e off-grid, REN ANEEL 1.191/2026, cálculo estrutural 3D NBR 6123 e robô de homologação (Light, Enel RJ, Energisa, CERCI e CERAL NTC D 09)." />
   <style>
     :root {
       --bg: #0b0d14;
@@ -128,7 +128,15 @@
       border-bottom: 1px solid var(--line);
     }
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding: 48px 0; }
+      .shell { padding: 0 16px; }
+      header.nav { height: auto; min-height: 60px; }
+      .nav-inner { padding: 10px 0; gap: 12px; }
+      .brand > .mono { display: none; }
+      .nav-links { gap: 8px; }
+      .nav-links > a:not(.btn-primary) { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 36px 0; }
+      h1 { font-size: 34px; line-height: 1.1; }
+      .panel { overflow-x: auto; padding: 16px; }
     }
     .eyebrow {
       font-family: 'JetBrains Mono', monospace;
@@ -292,14 +300,15 @@
       <a href="#" class="brand">
         <span class="brand-mark"></span>
         <span>SolarCad</span>
-        <span class="mono" style="font-size:12px;color:var(--mute)">v1.4.7 · CREA-RJ 2026104562</span>
+        <span class="mono" style="font-size:12px;color:var(--mute)">v1.6.1 · CREA-RJ 2026104562</span>
       </a>
       <nav class="nav-links">
-        <a href="#demonstracao-video">Tour 20s</a>
+        <a href="#demonstracao-video">Tour Completo</a>
         <a href="#simulador-3d">Simulador 3D</a>
         <a href="#proposta-comercial">Proposta & Rateio Lei 14.300</a>
         <a href="#concessionarias">Homologação (5 Concessionárias)</a>
         <a href="simulators/solar-structural-teardown.html" class="btn">Abrir Console 3D</a>
+        <a href="https://github.com/lucasantannaeng/SolarCad/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="height:36px;padding:0 16px;font-size:13px;color:#0b0d14;">Baixar v1.6.1 (.exe)</a>
       </nav>
     </div>
   </header>
@@ -307,14 +316,18 @@
   <main class="shell">
     <section class="hero">
       <div>
-        <div class="eyebrow">ABNT NBR 16690 · NBR 5410 · NBR 6123 · LEI 14.300/2022</div>
-        <h1>Projetos fotovoltaicos, simulação estrutural 3D e homologação sem glosas técnicas</h1>
+        <div class="eyebrow">ABNT NBR 16690 · NBR 5410 · NBR 6123 · LEI 14.300 · REN ANEEL 1.191/2026</div>
+        <h1>Motor NBR determinístico, CAD DXF R12 e robô de portal para homologar sem glosas</h1>
         <p class="subhead">
-          Estação CAD multiplataforma (Windows Desktop e Android) para dimensionamento termoelétrico de strings e microinversores, verificação ao vento, matrizes de rateio GD e geração de anexos oficiais das distribuidoras em 14 minutos.
+          Estação desktop (Windows) e mobile (Android) para projetos On-Grid, Híbrido e Off-Grid (BESS), simulação 3D ao vento, clipping CA por FDI e geração de dossiê oficial em 14 minutos.
         </p>
         <div class="cta-row">
-          <a href="#demonstracao-video" class="btn btn-primary">Assistir Tour SolarCAD v1.4.7 (20s)</a>
-          <a href="#simulador-3d" class="btn btn-secondary">Explorar Montagem 3D Explodida</a>
+          <a href="https://github.com/lucasantannaeng/SolarCad/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Baixar SolarCAD v1.6.1 (.exe)</a>
+          <a href="#demonstracao-video" class="btn btn-secondary">Assistir Tour Completo (72s)</a>
+          <a href="#simulador-3d" class="btn btn-secondary">Simulador 3D</a>
+        </div>
+        <div class="mono" style="font-size:12px;color:var(--mute);margin-top:14px;">
+          1. Baixe SolarCAD-Setup-v1.6.1.exe em Releases · 2. Crie sua conta no app · 3. Ative sua licença pelo link integrado
         </div>
       </div>
       <div class="panel" style="padding:16px">
@@ -330,13 +343,13 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Suíte de Validação Determinística</div>
-        <div class="stat-val">611 testes</div>
-        <div class="stat-delta">Cobertura NBR 16690, PDFs e segurança SEC-06/RLS</div>
+        <div class="stat-val">908 checks</div>
+        <div class="stat-delta">805 Vitest + 96 Edge + 7 Segurança SEC-06/RLS</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Transição Tarifária Fio B (2026)</div>
+        <div class="stat-label">Regulatório 2026 (GD + BESS)</div>
         <div class="stat-val">60,0%</div>
-        <div class="stat-delta">+15,0 p.p. vs escalonamento ANEEL 2025</div>
+        <div class="stat-delta">Fio B 2026 · REN 1.191/2026 + Clipping CA</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Distribuidoras Homologadas</div>
@@ -347,9 +360,9 @@
 
     <section class="section" id="demonstracao-video">
       <div class="section-head">
-        <h2>Tour Executivo SolarCAD Suite v1.4.7 (20 s)</h2>
+        <h2>Tour Completo SolarCAD Suite v1.6.1 (72 s)</h2>
         <p>
-          Visão rápida do fluxo completo: redução de 60 para 14 minutos, CAD vetorial com microinversores e DXF R12, Homologation Runner em 1 clique, catálogo com 111+ documentos INMETRO validados por IA, desacoplamento Empresa vs. RT com autocomplete CNPJ e execução no Windows e Android.
+          Apresentação executiva ferramenta por ferramenta com capturas reais do SolarCAD Desktop (dados sensíveis ocultados): OCR de fatura por IA, perfis desacoplados Empresa vs. RT, validação MPPT/strings NBR 16690 ao vivo, CAD vetorial real com DXF R12, BESS híbrido e off-grid, automação de entrada no portal ENEL RJ preenchendo as Etapas 1, 2 e 3 (dados fictícios de demonstração), auditoria anti-glosa, 5 concessionárias, catálogo INMETRO por IA, suite comercial e rateio Lei 14.300.
         </p>
       </div>
       <div class="sim-frame-wrap">
@@ -527,31 +540,31 @@
       </div>
     </section>
 
-    <section class="section" id="arquitetura-v14">
+    <section class="section" id="mecanismos-v16">
       <div class="section-head">
-        <h2>Evolução Técnica da Plataforma (v1.4.0 a v1.4.7)</h2>
-        <p>Recursos incorporados ao fluxo de engenharia, automação documental e segurança de plataforma.</p>
+        <h2>Mecanismos Exclusivos &amp; Evolução da Plataforma (v1.6.1)</h2>
+        <p>Por que o SolarCAD entrega engenharia homologável onde planilhas e CRMs comerciais travam.</p>
       </div>
       <div class="kpi-strip" style="padding:0;border-bottom:0">
         <div class="stat-card">
-          <div class="stat-label">Topologia &amp; MPPT a Frio</div>
-          <div class="stat-val" style="font-size:20px">String + Micro</div>
-          <div class="stat-delta">Segregação ≤ 80 Vdc e fator térmico 1,07x no teto MPPT</div>
+          <div class="stat-label">Trava Pré-Voo Anti-Glosa</div>
+          <div class="stat-val" style="font-size:20px">5 Pilares · REN 1.191</div>
+          <div class="stat-delta">Voc a frio 1,07x, kWp CC vs kW CA, clipping por FDI e bloqueio BESS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">BESS Híbrido &amp; Off-Grid</div>
+          <div class="stat-val" style="font-size:20px">On · Híbrido · Off</div>
+          <div class="stat-delta">Banco LFP/chumbo, controlador MPPT, EPS, acoplamento CA e LCOS 25 anos</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Homologation Runner</div>
-          <div class="stat-val" style="font-size:20px">1-Clique</div>
-          <div class="stat-delta">Execução integrada no Desktop com auto-detecção de assinaturas</div>
+          <div class="stat-val" style="font-size:20px">Robô ENEL &amp; CERAL</div>
+          <div class="stat-delta">Preenchimento de portal, assinatura digital, upload e 111+ docs INMETRO por IA</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Perfis &amp; Catálogo INMETRO</div>
-          <div class="stat-val" style="font-size:20px">111+ Docs IA</div>
-          <div class="stat-delta">Empresa Integradora vs. RT desacoplados e autocomplete CNPJ</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Multiplataforma &amp; Segurança</div>
-          <div class="stat-val" style="font-size:20px">Win · APK</div>
-          <div class="stat-delta">Irradiação CRESESB/IBGE, hardening SEC-06 e RLS SaaS</div>
+          <div class="stat-label">CAD DXF R12 + Segurança</div>
+          <div class="stat-val" style="font-size:20px">Win · Android · RLS</div>
+          <div class="stat-delta">3 modos vetoriais em blocos nomeados, CRESESB/IBGE, SEC-06 e 908 verificações</div>
         </div>
       </div>
     </section>
@@ -559,7 +572,10 @@
 
   <footer class="shell">
     <div>Eng. Luca Rodrigues Gomes de Sant'Anna · Engenheiro Mecânico · CREA-RJ 2026104562 · RNP 2024137695</div>
-    <div class="mono">ABNT NBR 16690 · NBR 5410 · NBR 6123 · REN ANEEL 1.000/2021</div>
+    <div class="mono">
+      ABNT NBR 16690 · NBR 5410 · NBR 6123 · REN ANEEL 1.000/2021 · REN ANEEL 1.191/2026 ·
+      <a href="https://github.com/lucasantannaeng/SolarCad/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">Releases (Download v1.6.1)</a>
+    </div>
   </footer>
 </body>
 </html>
