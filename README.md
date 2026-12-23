@@ -53,7 +53,7 @@ https://github.com/lucasantannaeng/SolarCad/raw/main/assets/solarcad-demonstrati
 O mercado solar está saturado de plataformas que prometem "proposta bonita em 2 minutos", mas deixam a engenharia e a homologação por sua conta. O SolarCAD atua com quatro mecanismos técnicos nomeados e verificáveis:
 
 1. **Trava Pré-Voo Anti-Glosa (5 Pilares) & Motor NBR Determinístico**  
-   Valida o projeto antes do protocolo sob **ABNT NBR 16690** (`Voc` a frio com fator térmico `1,07x` no teto MPPT), **NBR 5410** (ampacidade, FCT/FCA e queda de tensão), **NBR 5419** (aterramento com corte regulatório em `75 kW` CA) e **REN ANEEL 1.191/2026** (separação entre `kWp CC` e `kW CA`, cálculo de *clipping* CA por FDI, conferência de `maxDcPower` do fabricante e alerta de ampliação/prazo de `30/06/2027`). Em projetos híbridos ou off-grid, bloqueia combinações de inversor incompatíveis com bateria antes do envio.
+   Valida o projeto antes do protocolo sob **ABNT NBR 16690** (verificação térmica de tensão e janela MPPT contra sobretensão no inverno e subtensão no calor), **NBR 5410** (dimensionamento de condutores, proteções e queda de tensão), **NBR 5419** (aterramento) e **REN ANEEL 1.191/2026** (enquadramento de potência CC/CA, estimativa de perdas por *clipping*, limites do fabricante e alerta de prazos regulatórios). Em projetos híbridos ou off-grid, bloqueia combinações de inversor incompatíveis com bateria antes do envio.
 
 2. **CAD Vetorial Paramétrico com Exportação AutoCAD DXF R12 em Blocos Nomeados**  
    Canvas interativo 2D (pan/zoom de 40% a 300%, folhas A4/A3) com alternância imediata entre **Unifilar NBR**, **Multifilar/Trifilar** (com segregação de microinversores) e **Comunicação RS-485 Modbus / BMS**. Gera blocos gráficos para **Banco BESS**, **Quadro EPS**, **Acoplamento CA** e **Controlador MPPT**, exportando direto para AutoCAD, LibreCAD e BricsCAD em camadas nomeadas.
@@ -62,7 +62,7 @@ O mercado solar está saturado de plataformas que prometem "proposta bonita em 2
    Automação integrada em 1 clique para preenchimento de portal, geração de anexos regulatórios, assinatura digital e upload validado para **Light S.A.** (RECON-BT), **Enel Distribuição RJ** (CNC-GD), **Energisa Minas-Rio** (NDU-013), **CERCI** e **CERAL Araruama** (NTC D 09), apoiada por catálogo com **111+ documentos INMETRO** validados por IA.
 
 4. **Engenharia BESS Ponta a Ponta + Simulador 3D Estrutural**  
-   Suporte completo a topologias **On-Grid**, **Híbrido** e **Off-Grid Puro** (bateria LFP `51,2 V` mapeada para barramento nominal `48 V`, controlador MPPT, cargas EPS, LCOS 25 anos vs. extensão de rede rural). Inclui o [Simulador 3D em Vista Explodida](simulators/solar-structural-teardown.html) em Three.js (módulo bifacial 585 Wp, grampos M8, perfil 6063-T5, L-Foot com vedação EPDM, telha trapezoidal e terça U) acoplado às normas **ABNT NBR 6123** (vento) e **NBR 14762** (flexão e flecha).
+   Suporte completo a topologias **On-Grid**, **Híbrido** e **Off-Grid Puro** (bancos LFP e chumbo, controlador MPPT, quadro de cargas críticas EPS e análise de viabilidade econômica Off-Grid em 25 anos). Inclui o [Simulador 3D em Vista Explodida](simulators/solar-structural-teardown.html) em Three.js para inspeção visual da pilha estrutural sob referência das normas **ABNT NBR 6123** e **NBR 14762**.
 
 ---
 
@@ -114,8 +114,8 @@ As imagens abaixo são saídas diretas do motor documental do SolarCAD com campo
 
 </div>
 
-* **Escalonamento progressivo do Fio B:** 2023: 15% | 2024: 30% | 2025: 45% | **2026: 60%** | 2027: 75% | 2028: 90% | 2029+: 100%.
-* **Planilha oficial `.xlsm`:** geração direta do arquivo com macros exigido pelos portais de acesso, além de proposta comercial com cálculo de *clipping* CA por FDI e modo econômico Off-Grid (LCOS 25 anos).
+* **Matriz regulatória Fio B:** cálculo automatizado conforme o escalonamento vigente da Lei 14.300/2022.
+* **Planilha oficial `.xlsm`:** geração direta do arquivo com macros exigido pelos portais de acesso, além de proposta comercial com análise de perdas por *clipping* e viabilidade econômica Off-Grid.
 
 ### 4. Procuração Específica em Folha Única (REN ANEEL 1.000/2021)
 
@@ -126,15 +126,6 @@ As imagens abaixo são saídas diretas do motor documental do SolarCAD com campo
 *Procuração em folha única com proteção contra quebra de página nas assinaturas (saída direta do motor documental, campos em branco por sigilo).*
 
 </div>
-
-### 5. Equações Determinísticas de Dimensionamento Térmico (ABNT NBR 16690)
-
-$$V_{oc,max} = V_{oc,STC} \cdot \left[1 + \frac{\beta_{Voc}}{100} \cdot (T_{min} - 25^\circ\text{C})\right]$$
-
-$$V_{mp,min} = V_{mp,STC} \cdot \left[1 + \frac{\gamma_{Pmp}}{100} \cdot (T_{max} - 25^\circ\text{C})\right]$$
-
-* **Proteção contra sobretensão a frio:** garante $N_{modulos} \cdot V_{oc,max} \le V_{max,inversor}$ em manhãs de inverno.
-* **Janela MPPT a quente:** garante $N_{modulos} \cdot V_{mp,min} \ge V_{min,MPPT}$ sob temperatura elevada no telhado.
 
 ---
 
@@ -177,7 +168,7 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 ```
 SolarCad/
 ├── Motor CAD & DXF             # Canvas vetorial 2D, BESS/EPS/Acop. CA e blocos DXF R12
-├── Núcleo Elétrico & BESS      # NBR 5410, NBR 16690, NBR 5419 (75 kW CA), REN 1.191/2026
+├── Núcleo Elétrico & BESS      # Validação NBR 5410, NBR 16690, NBR 5419 e REN 1.191/2026
 ├── Trava Pré-Voo Anti-Glosa    # 5 pilares de validação antes do protocolo
 ├── Homologation Runner         # Automação de portais (ENEL/CERAL) e 5 concessionárias
 ├── Suíte Comercial & Legal     # Proposta, clipping CA, LCOS Off-Grid, Lei 14.300 e procuração
