@@ -1,4 +1,4 @@
-# SolarCAD v1.6.1: Estação de Engenharia Fotovoltaica, BESS e Homologação GD
+# SolarCAD v1.6.2: Estação de Engenharia Fotovoltaica, BESS e Homologação GD
 
 <div align="center">
 
@@ -11,7 +11,7 @@
 
 **Pare de perder margem redesenhando diagrama unifilar no AutoCAD, corrigindo planilha desatualizada de Fio B e sofrendo glosa por erro de `Voc` a frio, cabo ou campo errado no portal da distribuidora.**
 
-O **SolarCAD v1.6.1** é uma estação desktop (Windows) e mobile (Android) construída para engenheiros e integradores solares saírem da conta de luz até o dossiê completo de homologação em **14 minutos** (queda de **-76%** frente aos 60 minutos do fluxo manual).
+O **SolarCAD v1.6.2** é uma estação desktop (Windows) e mobile (Android) construída para engenheiros e integradores solares saírem da conta de luz até o dossiê completo de homologação em **14 minutos** (queda de **-76%** frente aos 60 minutos do fluxo manual).
 
 </div>
 
@@ -20,9 +20,9 @@ O **SolarCAD v1.6.1** é uma estação desktop (Windows) e mobile (Android) cons
 ## Baixar e Começar em 3 Passos
 
 > **Download oficial Windows (apenas a versão estável mais recente fica disponível para download público):**  
-> [Baixar SolarCAD-Setup-v1.6.1.exe em Releases](https://github.com/lucasantannaeng/SolarCad/releases/latest)
+> [Baixar SolarCAD-Setup-v1.6.2.exe em Releases](https://github.com/lucasantannaeng/SolarCad/releases/latest)
 
-1. **Baixe e instale** o arquivo `SolarCAD-Setup-v1.6.1.exe` diretamente na página de [Releases do GitHub](https://github.com/lucasantannaeng/SolarCad/releases/latest).
+1. **Baixe e instale** o arquivo `SolarCAD-Setup-v1.6.2.exe` diretamente na página de [Releases do GitHub](https://github.com/lucasantannaeng/SolarCad/releases/latest).
 2. **Abra o aplicativo, crie sua conta e faça login** no próprio SolarCAD (aplicativo desktop com autenticação integrada, sem depender de site externo).
 3. **Conclua a assinatura pelo link de pagamento integrado** dentro do aplicativo para liberar todos os módulos de dimensionamento, CAD, BESS e automação de homologação.
 
@@ -143,7 +143,7 @@ As imagens abaixo são saídas diretas do motor documental do SolarCAD com campo
 
 ## Arquitetura & Stack de Engenharia
 
-Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.1 para auditoria de engenheiros e integradores técnicos.
+Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.2 para auditoria de engenheiros e integradores técnicos.
 
 <div align="left">
 
@@ -194,9 +194,11 @@ Para integradores solares, empresas de EPC e consultorias que precisam de apoio 
 Formação: Instituto Federal Fluminense (IFF Cabo Frio)
 
 - **Download Oficial (Windows):** [github.com/lucasantannaeng/SolarCad/releases/latest](https://github.com/lucasantannaeng/SolarCad/releases/latest)
-- **E-mail:** [lucasantannaeng@gmail.com](mailto:lucasantannaeng@gmail.com)
+- **Suporte / E-mail Oficial:** [solarcad.eng@gmail.com](mailto:solarcad.eng@gmail.com)
 - **LinkedIn:** [linkedin.com/in/lucasantannaeng](https://www.linkedin.com/in/lucasantannaeng)
 - **GitHub:** [github.com/lucasantannaeng](https://github.com/lucasantannaeng)
+
+> **Termos de Uso e Privacidade (LGPD):** Os Termos de Uso (ferramenta de apoio técnico com responsabilidade técnica/ART exclusiva do profissional habilitado e garantia legal de 7 dias corridos pelo art. 49 do CDC) e a Política de Privacidade LGPD (Controlador/Operador para faturas de clientes finais) são exibidos dentro do aplicativo antes do checkout. Canal oficial de suporte e privacidade: `solarcad.eng@gmail.com`.
 
 ---
 
