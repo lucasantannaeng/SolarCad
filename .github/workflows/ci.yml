@@ -1,0 +1,25 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  static-integrity:
+    name: Verify Local Assets, Eval & Secrets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verify index.html local assets, zero eval/new Function, and zero secret patterns
+        run: |
+          node -e 'const fs=require(`node:fs`),path=require(`node:path`),html=fs.readFileSync(`index.html`,`utf8`),assetRefs=[...html.matchAll(/(?:src|href|poster)=[\x22\x27]((?:assets|simulators)\/[^\x22\x27#?]+)[\x22\x27]/g)].map(m=>m[1]);if(!assetRefs.length)throw new Error(`No local asset references found in index.html`);for(const rel of assetRefs){if(!fs.existsSync(path.resolve(rel)))throw new Error(`Missing local asset: `+rel)}const filesToScan=[`index.html`,`simulators/solar-structural-teardown.html`],evalPattern=/\beval\s*\(|\bnew\s+Function\b/,secretPattern=/(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{35}|sk-(?:proj-|live-|test-)?[A-Za-z0-9]{20,}|sb_secret_[A-Za-z0-9_-]{10,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/;for(const f of filesToScan){const c=fs.readFileSync(f,`utf8`);if(evalPattern.test(c))throw new Error(`Forbidden eval/new Function in `+f);if(secretPattern.test(c))throw new Error(`Potential secret literal found in `+f)}console.log(`PASS: verified `+assetRefs.length+` local assets, zero eval/new Function, and zero secret patterns.`)'
