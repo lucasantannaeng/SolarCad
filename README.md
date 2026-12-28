@@ -9,7 +9,7 @@
 
 <br />
 
-**Pare de perder margem redesenhando diagrama unifilar no AutoCAD, corrigindo planilha quebrada de Fio B e tomando glosa por erro de `Voc` a frio, cabo ou campo errado no portal da distribuidora.**
+**Pare de perder margem redesenhando diagrama unifilar no AutoCAD, corrigindo planilha desatualizada de Fio B e sofrendo glosa por erro de `Voc` a frio, cabo ou campo errado no portal da distribuidora.**
 
 O **SolarCAD v1.6.1** é uma estação desktop (Windows) e mobile (Android) construída para engenheiros e integradores solares saírem da conta de luz até o dossiê completo de homologação em **14 minutos** (queda de **-76%** frente aos 60 minutos do fluxo manual).
 
@@ -19,7 +19,7 @@ O **SolarCAD v1.6.1** é uma estação desktop (Windows) e mobile (Android) cons
 
 ## Baixar e Começar em 3 Passos
 
-> **Download oficial Windows (última versão estável):**  
+> **Download oficial Windows (apenas a versão estável mais recente fica disponível para download público):**  
 > [Baixar SolarCAD-Setup-v1.6.1.exe em Releases](https://github.com/lucasantannaeng/SolarCad/releases/latest)
 
 1. **Baixe e instale** o arquivo `SolarCAD-Setup-v1.6.1.exe` diretamente na página de [Releases do GitHub](https://github.com/lucasantannaeng/SolarCad/releases/latest).
@@ -34,7 +34,7 @@ O **SolarCAD v1.6.1** é uma estação desktop (Windows) e mobile (Android) cons
 
 ---
 
-## Tour Completo do Produto (72 s · v1.6.1)
+## Tour Completo do Produto (72 s)
 
 <div align="center">
 
@@ -42,7 +42,7 @@ https://github.com/lucasantannaeng/SolarCad/raw/main/assets/solarcad-demonstrati
 
 <br />
 
-*Tour completo do SolarCAD Suite v1.6.1 (72 s) com capturas reais do Desktop (dados sensíveis ocultados): OCR de fatura por IA, perfis desacoplados Empresa vs. RT, validação MPPT e strings NBR 16690 ao vivo, CAD vetorial em 3 modos com saída DXF R12, BESS híbrido e off-grid, robô preenchendo o portal ENEL RJ ao vivo (dados fictícios), trava pré-voo anti-glosa, 5 concessionárias (incluindo CERAL NTC D 09), suíte comercial, rateio Lei 14.300, REN ANEEL 1.191/2026 e CTA de download.*
+*Tour completo do SolarCAD Suite (72 s) com capturas reais do Desktop em ambiente de demonstração com dados fictícios (sem exposição de dados de clientes) e áudio formal revisado: OCR de fatura por IA, perfis desacoplados Empresa vs. RT, validação MPPT e strings NBR 16690 ao vivo, CAD vetorial em 3 modos com saída DXF R12, BESS híbrido e off-grid, Homologation Runner nos portais ENEL e CERAL, trava pré-voo em 5 pilares, catálogo INMETRO, suíte comercial e rateio Lei 14.300 / REN ANEEL 1.191/2026.*
 
 </div>
 
@@ -150,7 +150,7 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)
 ![Electron](https://img.shields.io/badge/Electron-44.9-47848F?logo=electron&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-8.5-119EFF?logo=capacitor&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-805%20Passed-6E9F18?logo=vitest&logoColor=white)
 
@@ -161,7 +161,7 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 | **Interface & CAD 2D** | React 18.3, TypeScript 5.8, Tailwind CSS 3.4, HTML5 Canvas 2D, serializador DXF R12 em blocos nomeados |
 | **Desktop & Mobile** | Electron 44.9 (IPC isolado por contexto, bytecode V8 e atualizador NSIS), Capacitor 8.5 (Android) |
 | **Motor Documental** | jsPDF, jspdf-autotable, pdf-lib, ExcelJS (planilhas `.xlsm`), PDF.js |
-| **Nuvem, Perfis & Segurança** | Supabase (PostgreSQL, RLS endurecido, Edge Functions, limite de consulta em catálogo e gate de licença SaaS), hardening SEC-06 |
+| **Nuvem, Perfis & Segurança** | Supabase (PostgreSQL, RLS endurecido, Edge Functions, limite de consulta em catálogo e gate de licença SaaS), hardening SEC-06 e validação de magic bytes PDF (`%PDF-`) na ingestão de documentos técnicos |
 | **IA & Dados Climáticos** | Google Gemini (OCR multimodal de conta de luz e leitura de datasheets INMETRO), base CRESESB/IBGE, BrasilAPI CNPJ |
 | **Qualidade & Regressão** | **908 verificações automatizadas** (`805` testes Vitest + `96` testes Edge/Access + `7` testes de segurança de dependências) e `tsc --noEmit` |
 
