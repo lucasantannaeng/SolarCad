@@ -4,7 +4,7 @@
 
 [![Autoridade Técnica](https://img.shields.io/badge/CREA--RJ-2026104562-blue.svg)](https://www.linkedin.com/in/lucasantannaeng)
 [![Normas](https://img.shields.io/badge/Normas-NBR%2016690%20%7C%205410%20%7C%206123%20%7C%20Lei%2014.300%20%7C%20REN%201.191%2F2026-108548.svg)]()
-[![Verificações](https://img.shields.io/badge/Verifica%C3%A7%C3%B5es-951%20Automatizadas-6E9F18.svg)]()
+[![Verificações](https://img.shields.io/badge/Verifica%C3%A7%C3%B5es-953%20Automatizadas-6E9F18.svg)]()
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-Propriet%C3%A1ria%20%2F%20Comercial-darkred.svg)]()
 
 <br />
@@ -163,7 +163,7 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 | **Motor Documental** | jsPDF, jspdf-autotable, pdf-lib, ExcelJS (planilhas `.xlsm`), PDF.js |
 | **Nuvem, Perfis & Segurança** | Supabase (PostgreSQL, RLS endurecido, bucket privado `equipment-documents` com URLs assinadas de 10 min, Edge Functions com limite de 64 KB `413`/`400`), proteção contra injeção de fórmulas Excel, hardening SEC-06, validação de magic bytes PDF (`%PDF-`) e teste de carga para 100 usuários/projetos concorrentes |
 | **IA & Dados Climáticos** | Google Gemini (OCR multimodal de conta de luz e leitura de datasheets INMETRO), base CRESESB/IBGE, BrasilAPI CNPJ |
-| **Qualidade & Regressão** | **951 verificações automatizadas** (`847` testes Vitest + `97` testes Edge/Access + `7` testes de segurança de dependências) e `tsc --noEmit` |
+| **Qualidade & Regressão** | **953 verificações automatizadas** (`847` testes Vitest + `97` testes Edge/Access + `9` testes de segurança de dependências) e `tsc --noEmit` |
 
 ```
 SolarCad/
