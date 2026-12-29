@@ -1,17 +1,17 @@
-# SolarCAD v1.6.2: Estação de Engenharia Fotovoltaica, BESS e Homologação GD
+# SolarCAD v1.6.3: Estação de Engenharia Fotovoltaica, BESS e Homologação GD
 
 <div align="center">
 
 [![Autoridade Técnica](https://img.shields.io/badge/CREA--RJ-2026104562-blue.svg)](https://www.linkedin.com/in/lucasantannaeng)
 [![Normas](https://img.shields.io/badge/Normas-NBR%2016690%20%7C%205410%20%7C%206123%20%7C%20Lei%2014.300%20%7C%20REN%201.191%2F2026-108548.svg)]()
-[![Verificações](https://img.shields.io/badge/Verifica%C3%A7%C3%B5es-908%20Automatizadas-6E9F18.svg)]()
+[![Verificações](https://img.shields.io/badge/Verifica%C3%A7%C3%B5es-951%20Automatizadas-6E9F18.svg)]()
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-Propriet%C3%A1ria%20%2F%20Comercial-darkred.svg)]()
 
 <br />
 
 **Pare de perder margem redesenhando diagrama unifilar no AutoCAD, corrigindo planilha desatualizada de Fio B e sofrendo glosa por erro de `Voc` a frio, cabo ou campo errado no portal da distribuidora.**
 
-O **SolarCAD v1.6.2** é uma estação desktop (Windows) e mobile (Android) construída para engenheiros e integradores solares saírem da conta de luz até o dossiê completo de homologação em **14 minutos** (queda de **-76%** frente aos 60 minutos do fluxo manual).
+O **SolarCAD v1.6.3** é uma estação desktop (Windows) e mobile (Android) construída para engenheiros e integradores solares saírem da conta de luz até o dossiê completo de homologação em **14 minutos** (queda de **-76%** frente aos 60 minutos do fluxo manual).
 
 </div>
 
@@ -20,9 +20,9 @@ O **SolarCAD v1.6.2** é uma estação desktop (Windows) e mobile (Android) cons
 ## Baixar e Começar em 3 Passos
 
 > **Download oficial Windows (apenas a versão estável mais recente fica disponível para download público):**  
-> [Baixar SolarCAD-Setup-v1.6.2.exe em Releases](https://github.com/lucasantannaeng/SolarCad/releases/latest)
+> [Baixar SolarCAD-Setup-v1.6.3.exe em Releases](https://github.com/lucasantannaeng/SolarCad/releases/latest)
 
-1. **Baixe e instale** o arquivo `SolarCAD-Setup-v1.6.2.exe` diretamente na página de [Releases do GitHub](https://github.com/lucasantannaeng/SolarCad/releases/latest).
+1. **Baixe e instale** o arquivo `SolarCAD-Setup-v1.6.3.exe` diretamente na página de [Releases do GitHub](https://github.com/lucasantannaeng/SolarCad/releases/latest).
 2. **Abra o aplicativo, crie sua conta e faça login** no próprio SolarCAD (aplicativo desktop com autenticação integrada, sem depender de site externo).
 3. **Conclua a assinatura pelo link de pagamento integrado** dentro do aplicativo para liberar todos os módulos de dimensionamento, CAD, BESS e automação de homologação.
 
@@ -143,7 +143,7 @@ As imagens abaixo são saídas diretas do motor documental do SolarCAD com campo
 
 ## Arquitetura & Stack de Engenharia
 
-Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.2 para auditoria de engenheiros e integradores técnicos.
+Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.3 para auditoria de engenheiros e integradores técnicos.
 
 <div align="left">
 
@@ -152,7 +152,7 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 ![Electron](https://img.shields.io/badge/Electron-44.9-47848F?logo=electron&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white)
 ![Capacitor](https://img.shields.io/badge/Capacitor-8.5-119EFF?logo=capacitor&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-805%20Passed-6E9F18?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-847%20Passed-6E9F18?logo=vitest&logoColor=white)
 
 </div>
 
@@ -161,9 +161,9 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 | **Interface & CAD 2D** | React 18.3, TypeScript 5.8, Tailwind CSS 3.4, HTML5 Canvas 2D, serializador DXF R12 em blocos nomeados |
 | **Desktop & Mobile** | Electron 44.9 (IPC isolado por contexto, bytecode V8 e atualizador NSIS), Capacitor 8.5 (Android) |
 | **Motor Documental** | jsPDF, jspdf-autotable, pdf-lib, ExcelJS (planilhas `.xlsm`), PDF.js |
-| **Nuvem, Perfis & Segurança** | Supabase (PostgreSQL, RLS endurecido, Edge Functions, limite de consulta em catálogo e gate de licença SaaS), hardening SEC-06 e validação de magic bytes PDF (`%PDF-`) na ingestão de documentos técnicos |
+| **Nuvem, Perfis & Segurança** | Supabase (PostgreSQL, RLS endurecido, bucket privado `equipment-documents` com URLs assinadas de 10 min, Edge Functions com limite de 64 KB `413`/`400`), proteção contra injeção de fórmulas Excel, hardening SEC-06, validação de magic bytes PDF (`%PDF-`) e teste de carga para 100 usuários/projetos concorrentes |
 | **IA & Dados Climáticos** | Google Gemini (OCR multimodal de conta de luz e leitura de datasheets INMETRO), base CRESESB/IBGE, BrasilAPI CNPJ |
-| **Qualidade & Regressão** | **908 verificações automatizadas** (`805` testes Vitest + `96` testes Edge/Access + `7` testes de segurança de dependências) e `tsc --noEmit` |
+| **Qualidade & Regressão** | **951 verificações automatizadas** (`847` testes Vitest + `97` testes Edge/Access + `7` testes de segurança de dependências) e `tsc --noEmit` |
 
 ```
 SolarCad/
