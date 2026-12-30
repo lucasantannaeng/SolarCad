@@ -11,7 +11,7 @@
 
 **Pare de perder margem redesenhando diagrama unifilar no AutoCAD, corrigindo planilha desatualizada de Fio B e sofrendo glosa por erro de `Voc` a frio, cabo ou campo errado no portal da distribuidora.**
 
-O **SolarCAD v1.6.3** é uma estação desktop (Windows) e mobile (Android) construída para engenheiros e integradores solares saírem da conta de luz até o dossiê completo de homologação em **14 minutos** (queda de **-76%** frente aos 60 minutos do fluxo manual).
+O **SolarCAD v1.6.3** é uma estação desktop (**Windows**) construída para engenheiros e integradores solares saírem da conta de luz até o dossiê completo de homologação em **14 minutos** (queda de **-76%** frente aos 60 minutos do fluxo manual).
 
 </div>
 
@@ -25,6 +25,13 @@ O **SolarCAD v1.6.3** é uma estação desktop (Windows) e mobile (Android) cons
 1. **Baixe e instale** o arquivo `SolarCAD-Setup-v1.6.3.exe` diretamente na página de [Releases do GitHub](https://github.com/lucasantannaeng/SolarCad/releases/latest).
 2. **Abra o aplicativo, crie sua conta e faça login** no próprio SolarCAD (aplicativo desktop com autenticação integrada, sem depender de site externo).
 3. **Conclua a assinatura pelo link de pagamento integrado** dentro do aplicativo para liberar todos os módulos de dimensionamento, CAD, BESS e automação de homologação.
+
+### Planos e Garantia (Windows v1.6.3)
+
+- **Plano Único Full Mensal:** `R$ 249/mês`, sem fidelidade (Pix ou cartão via Asaas direto no aplicativo).
+- **Plano Único Full Anual:** `R$ 199/mês` (`R$ 2.388/ano`).
+- **Garantia:** 7 dias corridos com reembolso integral (art. 49 do CDC).
+- **Demonstração rápida (10 min com caso real):** [WhatsApp (22) 98837-7595](https://wa.me/5522988377595).
 
 <div align="center">
 
@@ -104,7 +111,7 @@ As imagens abaixo são saídas diretas do motor documental do SolarCAD com campo
 
 </div>
 
-### 3. Matriz de Rateio Lei 14.300/2022 e Fio B (2026: 60%)
+### 3. Matriz de Rateio Lei 14.300/2022 e Transição Fio B (2027: 75%)
 
 <div align="center">
 
@@ -151,7 +158,6 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)
 ![Electron](https://img.shields.io/badge/Electron-44.9-47848F?logo=electron&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white)
-![Capacitor](https://img.shields.io/badge/Capacitor-8.5-119EFF?logo=capacitor&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-847%20Passed-6E9F18?logo=vitest&logoColor=white)
 
 </div>
@@ -159,7 +165,7 @@ Esta seção reúne a base técnica adotada no núcleo privado do SolarCAD v1.6.
 | Camada | Tecnologias e Verificação |
 | :--- | :--- |
 | **Interface & CAD 2D** | React 18.3, TypeScript 5.8, Tailwind CSS 3.4, HTML5 Canvas 2D, serializador DXF R12 em blocos nomeados |
-| **Desktop & Mobile** | Electron 44.9 (IPC isolado por contexto, bytecode V8 e atualizador NSIS), Capacitor 8.5 (Android) |
+| **Desktop (Windows)** | Electron 44.9 (IPC isolado por contexto, bytecode V8 e atualizador NSIS) |
 | **Motor Documental** | jsPDF, jspdf-autotable, pdf-lib, ExcelJS (planilhas `.xlsm`), PDF.js |
 | **Nuvem, Perfis & Segurança** | Supabase (PostgreSQL, RLS endurecido, bucket privado `equipment-documents` com URLs assinadas de 10 min, Edge Functions com limite de 64 KB `413`/`400`), proteção contra injeção de fórmulas Excel, hardening SEC-06, validação de magic bytes PDF (`%PDF-`) e teste de carga para 100 usuários/projetos concorrentes |
 | **IA & Dados Climáticos** | Google Gemini (OCR multimodal de conta de luz e leitura de datasheets INMETRO), base CRESESB/IBGE, BrasilAPI CNPJ |
@@ -172,7 +178,7 @@ SolarCad/
 ├── Trava Pré-Voo Anti-Glosa    # 5 pilares de validação antes do protocolo
 ├── Homologation Runner         # Automação de portais (ENEL/CERAL) e 5 concessionárias
 ├── Suíte Comercial & Legal     # Proposta, clipping CA, LCOS Off-Grid, Lei 14.300 e procuração
-└── Pipeline Desktop & Nuvem    # Electron endurecido, Android Capacitor e Supabase RLS
+└── Pipeline Desktop & Nuvem    # Electron endurecido (Windows) e Supabase RLS
 ```
 
 ---
@@ -194,6 +200,8 @@ Para integradores solares, empresas de EPC e consultorias que precisam de apoio 
 Formação: Instituto Federal Fluminense (IFF Cabo Frio)
 
 - **Download Oficial (Windows):** [github.com/lucasantannaeng/SolarCad/releases/latest](https://github.com/lucasantannaeng/SolarCad/releases/latest)
+- **WhatsApp Comercial / Demo (10 min):** [(22) 98837-7595](https://wa.me/5522988377595)
+- **Instagram Oficial:** [@solarcad.eng](https://www.instagram.com/solarcad.eng/)
 - **Suporte / E-mail Oficial:** [solarcad.eng@gmail.com](mailto:solarcad.eng@gmail.com)
 - **LinkedIn:** [linkedin.com/in/lucasantannaeng](https://www.linkedin.com/in/lucasantannaeng)
 - **GitHub:** [github.com/lucasantannaeng](https://github.com/lucasantannaeng)
